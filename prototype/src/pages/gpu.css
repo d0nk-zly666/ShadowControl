@@ -1,0 +1,234 @@
+/* ShadowControl v4 · 显卡与续航页（无框开放画布 + 1px 建筑细线，限定在 .page-gpu） */
+.page-gpu {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--fg);
+}
+
+.page-gpu .gpu-edot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 65%, transparent);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.page-gpu .gpu-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 上半开放主舞台 */
+.page-gpu .gpu-hero {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 224px 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.page-gpu .gpu-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page-gpu .gpu-readout .sc-big {
+  font-size: 58px;
+}
+
+.page-gpu .gpu-readout .sc-row {
+  padding: 9px 0;
+}
+
+.page-gpu .gpu-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.page-gpu .gpu-topo-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.page-gpu .gpu-svg-txt {
+  font-size: 12px;
+  font-family: "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+}
+
+.page-gpu .gpu-svg-mono {
+  font-size: 12px;
+  font-family: "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.page-gpu .gpu-wave-wrap {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.page-gpu .gpu-wave-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.page-gpu #gpuWaveCanvas {
+  width: 100%;
+  height: 50px;
+  display: block;
+}
+
+/* 下半通栏 Deck（1px 顶线 + 1px 中轴竖线） */
+.page-gpu .gpu-deck {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1.28fr 1px 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.page-gpu .gpu-deck-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.page-gpu .gpu-deck-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.page-gpu .gpu-line-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+.page-gpu .gpu-line-row:first-of-type {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+.page-gpu .gpu-line-label {
+  font-size: 13px;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.page-gpu .gpu-line-row.is-dim .gpu-line-label {
+  color: var(--muted);
+}
+
+.page-gpu .gpu-seg-compact {
+  min-width: 212px;
+}
+
+.page-gpu .gpu-seg-compact .sc-seg-item {
+  padding: 5px 14px;
+}
+
+.page-gpu .gpu-switch-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page-gpu .gpu-hint-inline {
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.page-gpu .gpu-proc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 6px;
+  border-top: 1px solid var(--line);
+}
+
+.page-gpu .gpu-proc-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-gpu .gpu-proc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.page-gpu .gpu-proc-name {
+  color: var(--fg);
+}
+
+.page-gpu .gpu-proc-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-gpu .gpu-proc-empty {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.page-gpu .gpu-proc-list {
+  max-height: 78px;
+  overflow-y: auto;
+}
+
+/* 右栏：频率微调 */
+.page-gpu .gpu-oc-sliders {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.page-gpu .gpu-slider-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.page-gpu .gpu-slider-item + .gpu-slider-item {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.page-gpu .gpu-slider-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--faint);
+}

@@ -1,0 +1,216 @@
+/* ShadowControl v4 · 电池保护页（无框开放画布 + 1px 建筑细线，限定在 .page-battery） */
+.page-battery {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--fg);
+}
+
+.page-battery .bat-edot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 65%, transparent);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.page-battery .bat-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 上半开放主舞台 */
+.page-battery .bat-hero {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 238px 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.page-battery .bat-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.page-battery .bat-big-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.page-battery .bat-big-row .sc-big {
+  font-size: 62px;
+}
+
+.page-battery .bat-state-txt {
+  font-size: 12px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.page-battery .bat-readout .sc-row {
+  padding: 11px 0;
+}
+
+.page-battery .bat-ruler-wrap {
+  padding: 8px 0;
+  min-width: 0;
+}
+
+.page-battery .bat-gauge-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.page-battery .bat-svg-txt {
+  font-size: 12px;
+  font-family: "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 下半通栏 Deck（1px 顶线 + 1px 中轴竖线） */
+.page-battery .bat-deck {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1.25fr 1px 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.page-battery .bat-deck-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.page-battery .bat-deck-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-battery .bat-mode-seg .sc-seg-item {
+  padding: 8px 12px;
+}
+
+.page-battery .bat-thresh-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.page-battery .bat-thresh-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.page-battery .bat-thresh-head span {
+  color: var(--muted);
+}
+
+.page-battery .bat-thresh-head b {
+  font-size: 13px;
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.page-battery .bat-steps-6 {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--well);
+}
+
+.page-battery .bat-steps-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--well);
+}
+
+.page-battery .bat-step {
+  position: relative;
+  border-right: 1px solid var(--line);
+  color: var(--muted);
+  padding: 7px 4px;
+  font-size: 13px;
+  text-align: center;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.page-battery .bat-step:last-child {
+  border-right: 0;
+}
+
+.page-battery .bat-step:hover:not(:disabled) {
+  color: var(--fg);
+  background: var(--hover);
+}
+
+.page-battery .bat-step.on {
+  color: var(--fg);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+
+.page-battery .bat-step.on::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--accent);
+}
+
+.page-battery .bat-step:disabled {
+  color: var(--faint);
+  opacity: 0.62;
+  text-decoration: line-through;
+}
+
+/* 右栏：单次满充 */
+.page-battery .bat-once-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.page-battery .bat-once-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-battery .bat-once-title {
+  font-size: 13px;
+  color: var(--fg);
+}
+
+.page-battery .bat-once-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}

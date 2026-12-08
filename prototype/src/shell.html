@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zly666 · ShadowControl SH16-71</title>
+<!-- INJECT:CSS -->
+</head>
+<body>
+<div class="preview-bar" aria-label="网页预览控制">
+  <span>演示负载</span>
+  <div class="preview-seg" role="tablist" aria-label="演示负载切换">
+    <button type="button" class="on" data-load-pick="idle" role="tab" aria-selected="true">待机</button>
+    <button type="button" data-load-pick="gaming" role="tab" aria-selected="false">游戏中</button>
+  </div>
+</div>
+<div class="app" id="app" data-theme="dark" data-mode="entertainment">
+  <svg class="grain" aria-hidden="true">
+    <filter id="scGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.9" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#scGrain)" />
+  </svg>
+
+  <header class="titlebar">
+    <div class="tb-left">
+      <svg class="brand-svg" viewBox="0 0 112 20" width="104" height="18" role="img" aria-label="ZLY666">
+        <g transform="translate(3, 0) skewX(-6)" fill-rule="evenodd">
+          <!-- Z -->
+          <path style="fill: var(--fg)" d="M2.2 2 H14 V4.8 L4.0 15.2 H14 V15.8 L11.8 18 H0 V15.2 L10.0 4.8 H0 V4.2 Z" />
+          <!-- L -->
+          <path style="fill: var(--fg)" d="M18 2 H20.8 V15.2 H30 V16.2 L28.2 18 H20.0 L18 16.0 Z" />
+          <!-- Y -->
+          <path style="fill: var(--fg)" d="M33 2 H36.0 L40 8.4 L44.0 2 H47 V4.2 L41.4 11.2 V18 H38.6 V11.2 L33 4.2 Z" />
+          <!-- 精密斜切刻线 -->
+          <rect x="50.8" y="3" width="1.2" height="14" style="fill: var(--line-strong)" />
+          <!-- 6 -->
+          <path style="fill: var(--accent)" d="M56 4.2 L58.2 2 H69.5 L68.2 4.8 H58.8 V8.8 H67.3 L69.5 11.0 V15.8 L67.3 18 H58.2 L56 15.8 Z M58.8 11.6 H66.7 V15.2 H58.8 Z" />
+          <!-- 6 -->
+          <path style="fill: var(--accent)" d="M73 4.2 L75.2 2 H86.5 L85.2 4.8 H75.8 V8.8 H84.3 L86.5 11.0 V15.8 L84.3 18 H75.2 L73 15.8 Z M75.8 11.6 H83.7 V15.2 H75.8 Z" />
+          <!-- 6 -->
+          <path style="fill: var(--accent)" d="M90 4.2 L92.2 2 H103.5 L102.2 4.8 H92.8 V8.8 H101.3 L103.5 11.0 V15.8 L101.3 18 H92.2 L90 15.8 Z M92.8 11.6 H100.7 V15.2 H92.8 Z" />
+        </g>
+      </svg>
+      <span class="t-sub mono">SH16-71</span>
+    </div>
+
+    <div class="tb-right">
+      <span class="mode-chip mono"><i></i><span id="sc-mode-chip">娱乐 · 70 W</span></span>
+      <div class="sc-seg theme-seg" role="tablist" aria-label="界面主题">
+        <button type="button" class="sc-seg-item on" data-theme-pick="dark" role="tab" aria-selected="true">暗</button>
+        <button type="button" class="sc-seg-item" data-theme-pick="light" role="tab" aria-selected="false">亮</button>
+      </div>
+      <div class="winbtns">
+        <button type="button" data-win-act="min" title="最小化到托盘" aria-label="最小化到托盘">—</button>
+        <button type="button" data-win-act="close" title="隐藏到托盘" aria-label="隐藏到托盘">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+    <nav class="rail" id="rail" aria-label="主导航">
+      <button type="button" class="on" data-nav="home" title="首页概览" aria-label="首页概览">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4.2-5"/></svg>
+      </button>
+      <button type="button" data-nav="fan" title="风扇曲线" aria-label="风扇曲线">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2c0-4 1-6.2 3-6.2s2.2 3.2-1.2 6.4M13.8 12c4 0 6.2 1 6.2 3s-3.2 2.2-6.4-1.2M12 13.8c0 4-1 6.2-3 6.2s-2.2-3.2 1.2-6.4M10.2 12c-4 0-6.2-1-6.2-3s3.2-2.2 6.4 1.2"/></svg>
+      </button>
+      <button type="button" data-nav="gpu" title="显卡与续航" aria-label="显卡与续航">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="18" height="10" rx="1.5"/><circle cx="9" cy="12" r="2.4"/><path d="M15 10.5h3M15 13.5h3"/></svg>
+      </button>
+      <button type="button" data-nav="battery" title="电池保护" aria-label="电池保护">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="8" width="16" height="8" rx="1.5"/><path d="M21 11v2"/><path d="M6 11v2M9 11v2M12 11v2"/></svg>
+      </button>
+      <button type="button" data-nav="kb" title="键盘与偏好" aria-label="键盘与偏好">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M7 11h.01M10.5 11h.01M14 11h.01M17.5 11h.01M8 14h8"/></svg>
+      </button>
+      <button type="button" data-nav="auto" title="自动场景" aria-label="自动场景">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 3L5.5 13.5h5.5L10 21l8-11h-5.6z"/></svg>
+      </button>
+      <div class="spacer"></div>
+      <button type="button" data-nav="settings" title="设置与硬件信息" aria-label="设置与硬件信息">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.5 1.5M16.9 16.9l1.5 1.5M5.6 18.4l1.5-1.5M16.9 7.1l1.5-1.5"/></svg>
+      </button>
+    </nav>
+
+    <main class="main" id="view"></main>
+  </div>
+
+  <footer class="status">
+    <div class="items">
+      <span><i class="dot" id="st-bat-dot" style="background: var(--accent)"></i><span id="st-bat-text">电池 89% · 80–90% 已停充</span></span>
+      <span id="st-gpu">GPU 独显直连</span>
+      <span id="st-hz">面板 165 Hz</span>
+      <span><i class="dot" id="st-kb-dot" style="background: rgb(200,0,0)"></i><span id="st-kb-text">背光 烈焰红 · 4 级</span></span>
+    </div>
+    <div class="status-right">
+      <div class="right-meta mono">EC 1.07.07</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="sc-toast" role="status" aria-live="polite"></div>
+</div>
+<!-- INJECT:JS -->
+</body>
+</html>

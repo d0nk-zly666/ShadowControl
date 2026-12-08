@@ -1,0 +1,360 @@
+/* ShadowControl v4 — 风扇曲线页样式（无框开放画布 + 1px 建筑细线网格，限定在 .page-fan 下） */
+
+.main.page-fan {
+  padding: 20px 28px 16px;
+}
+
+.page-fan .fan-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-size: 12px;
+  color: var(--fg);
+}
+
+/* ===== 上半主舞台：直接铺于底色，无外框与角标 ===== */
+.page-fan .fan-stage {
+  display: grid;
+  grid-template-columns: 214px 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.page-fan .fan-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.page-fan .fan-target-seg .sc-seg-item {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.page-fan .fan-big-wrap .sc-big {
+  font-size: 60px;
+}
+
+/* 右侧 10 点温控曲线主画布 */
+.page-fan .fan-curve-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.page-fan .fan-curve-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.page-fan .fan-canvas {
+  display: block;
+  width: 100%;
+  height: 224px;
+  touch-action: none;
+  cursor: crosshair;
+  outline: none;
+}
+
+.page-fan .fan-curve-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  min-height: 28px;
+}
+
+.page-fan .fan-node-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.page-fan .fan-node-step .sc-btn--sm {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+}
+
+.page-fan .fan-node-duty {
+  min-width: 38px;
+  text-align: center;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.page-fan .fan-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.page-fan .fan-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-fan .fan-swatch-line {
+  width: 14px;
+  height: 2px;
+  display: inline-block;
+  background: var(--accent);
+}
+
+.page-fan .fan-swatch-ghost {
+  width: 14px;
+  height: 0;
+  border-top: 1px dashed var(--muted);
+  display: inline-block;
+}
+
+.page-fan .fan-swatch-red {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--danger);
+  display: inline-block;
+}
+
+/* ===== 下半控制甲板：通栏 1px 顶线 + 中轴 1px 竖线分隔 ===== */
+.page-fan .fan-deck {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1.15fr 1px 1fr;
+  gap: 28px;
+  flex: 1;
+  min-height: 0;
+}
+
+.page-fan .fan-deck-sep {
+  background: var(--line);
+}
+
+.page-fan .fan-deck-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.page-fan .fan-deck-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* 模式分段（延续 v3 首页样式） */
+.page-fan .fan-mode-seg .sc-seg-item {
+  align-items: flex-start;
+  padding: 8px 14px;
+  gap: 3px;
+}
+
+.page-fan .fan-mode-seg .sc-seg-item > span:first-child {
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--muted);
+  transition: color 240ms ease;
+}
+
+.page-fan .fan-mode-seg .sc-seg-item.on > span:first-child {
+  color: var(--fg);
+}
+
+.page-fan .fan-sub-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.page-fan .fan-auto-lines {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+
+.page-fan .fan-auto-lines .sc-switch-row {
+  padding: 8px 0;
+}
+
+.page-fan .fan-offset-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.page-fan .fan-offset-row .sc-slider {
+  flex: 1;
+  min-width: 80px;
+}
+
+.page-fan .fan-offset-val {
+  min-width: 44px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.page-fan .fan-sub-note {
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  margin-top: auto;
+}
+
+/* 右栏：极简四格预设 + 操作行 */
+.page-fan .fan-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 124px;
+  overflow-y: auto;
+}
+
+.page-fan .fan-preset-tile {
+  position: relative;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.page-fan .fan-preset-tile:hover {
+  color: var(--fg);
+  border-color: var(--muted);
+}
+
+.page-fan .fan-preset-tile.on {
+  color: var(--fg);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+
+.page-fan .fan-preset-tile.on::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+}
+
+.page-fan .fan-preset-del {
+  color: var(--faint);
+  font-size: 12px;
+  padding: 2px 4px;
+  border-radius: 2px;
+}
+
+.page-fan .fan-preset-del:hover {
+  color: var(--danger);
+}
+
+.page-fan .fan-preset-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page-fan .fan-save-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-fan .fan-name-input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+}
+
+.page-fan .fan-tool-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* ===== XML 弹层 ===== */
+.page-fan .fan-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+  padding: 24px;
+}
+
+.page-fan .fan-modal {
+  width: 640px;
+  max-width: 100%;
+  background: var(--part);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page-fan .fan-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-fan .fan-xml-area {
+  width: 100%;
+  height: 240px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--well);
+  color: var(--fg);
+  font-family: "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  resize: vertical;
+  outline: none;
+}
+
+.page-fan .fan-xml-area:focus {
+  border-color: var(--accent);
+}
+
+.page-fan .fan-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}

@@ -1,0 +1,168 @@
+/* 设置页 v3 · 无框开放画布 + 1px 建筑细线网格（全部限定在 .page-settings 下） */
+
+.page-settings {
+  display: flex;
+  flex-direction: column;
+}
+
+.page-settings .ps-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.page-settings .ps-eyebrow-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 上半主舞台：左硬件大字 + 右舒展双内存槽矢量图 */
+.page-settings .ps-stage {
+  display: grid;
+  grid-template-columns: 236px 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.page-settings .ps-stage-left .sc-big {
+  font-size: 58px;
+  margin-bottom: 12px;
+}
+
+.page-settings .ps-stage-left .sc-row {
+  padding: 9px 0;
+}
+
+.page-settings .ps-stage-right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.page-settings .ps-dev-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.page-settings .ps-dev-model {
+  font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  line-height: 1.1;
+}
+
+.page-settings .ps-dev-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.page-settings .ps-ram-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 下半通栏双栏 Deck */
+.page-settings .ps-deck {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.page-settings .ps-deck-sep {
+  background: var(--line);
+  align-self: stretch;
+}
+
+.page-settings .ps-deck-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.page-settings .ps-deck-label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.page-settings .ps-deck-meta {
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.page-settings .ps-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.page-settings .ps-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+
+.page-settings .ps-list > .ps-item:first-child {
+  border-top: 0;
+}
+
+.page-settings .ps-item-label {
+  font-size: 13px;
+  color: var(--fg);
+  font-weight: 400;
+}
+
+.page-settings .ps-seg .sc-seg-item {
+  padding: 5px 14px;
+}
+
+.page-settings .ps-reset-bar {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.page-settings .ps-reset-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.page-settings .ps-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.page-settings .ps-confirm-acts {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.page-settings .ps-specs .sc-row {
+  padding: 12px 0;
+}

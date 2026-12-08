@@ -1,0 +1,221 @@
+/*
+ * ShadowControl v4 — 首页模块样式（无框开放画布 + 1px 建筑细线分隔，全部限定在 .page-home 下）
+ */
+
+.page-home {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* 上半主舞台：三栏通透布局（左读数 · 中机台 · 右读数） */
+.page-home .hero {
+  display: grid;
+  grid-template-columns: 206px 1fr 206px;
+  gap: 22px;
+  align-items: center;
+}
+
+.page-home .readout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page-home .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.page-home .eyebrow .lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-home .eyebrow .edot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+.page-home .eyebrow .model {
+  letter-spacing: 0;
+  color: var(--faint);
+}
+
+.page-home .readout .sc-big {
+  font-size: 58px;
+}
+
+.page-home .readout.right .sc-big {
+  justify-content: flex-end;
+}
+
+/* 机器俯视图 */
+.page-home .machine-wrap {
+  position: relative;
+}
+
+.page-home .glow {
+  position: absolute;
+  inset: -12% -6%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent 72%);
+  pointer-events: none;
+  opacity: 0.4;
+  transition: opacity 400ms ease;
+}
+
+.page-home .machine {
+  position: relative;
+  width: 100%;
+  max-height: 292px;
+  aspect-ratio: 520 / 330;
+  margin: 0 auto;
+}
+
+.page-home .machine svg,
+.page-home .machine canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.page-home .machine canvas {
+  pointer-events: none;
+}
+
+.page-home .fin {
+  stroke: var(--line-strong);
+  stroke-width: 1.4;
+}
+
+.page-home .tk {
+  stroke: var(--line-strong);
+  stroke-width: 1.6;
+  stroke-linecap: butt;
+}
+
+.page-home .tk.on {
+  stroke: var(--accent);
+}
+
+.page-home .svg-label {
+  font-size: 12px;
+  fill: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+/* 30 秒实时波形（开放式） */
+.page-home .wave {
+  margin-top: 8px;
+}
+
+.page-home .wave-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.page-home .legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.page-home .legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.page-home .legend i {
+  width: 14px;
+  height: 2px;
+  display: inline-block;
+}
+
+.page-home #home-wave-canvas {
+  width: 100%;
+  height: 60px;
+  display: block;
+}
+
+/* 底部控制甲板（通栏 1px 顶线 + 1px 中轴竖线） */
+.page-home .deck {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1.15fr 1px 1fr;
+  gap: 24px;
+}
+
+.page-home .deck-sep {
+  background: var(--line);
+}
+
+.page-home .deck-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.page-home .mode-seg .sc-seg-item {
+  align-items: flex-start;
+  padding: 9px 14px;
+  gap: 3px;
+}
+
+.page-home .mode-seg .sc-seg-item > span:first-child {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--muted);
+  transition: color 240ms ease;
+}
+
+.page-home .mode-seg .sc-seg-item.on > span:first-child {
+  color: var(--fg);
+}
+
+.page-home .mode-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 16px;
+}
+
+.page-home .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.page-home .fan-caption {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 16px;
+}
+
+.page-home .slow-box {
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.page-home .slow-box .sc-switch-row {
+  border-top: 0;
+  padding: 8px 0 0;
+}
